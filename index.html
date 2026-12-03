@@ -8,8 +8,249 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23dbf5e6'/%3E%3Ctext x='16' y='23' font-family='Courier New,monospace' font-size='22' font-weight='700' text-anchor='middle' fill='%233f8059'%3EH%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <!-- Web fonts load in the background: the page shows straight away in Courier/Georgia
+       and switches to these fonts when (and if) they arrive. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"></noscript>
+  <!-- All styling lives here, inside the page, so the design always arrives with the text. -->
+  <style>
+/* Henrik Petri — academic webpage
+   Mint background, green + warm brown, typewriter-style headings over a serif text face. */
+
+:root {
+  --bg: #dbf5e6;
+  --ink: #5a4022;        /* body text */
+  --ink-strong: #3f3018; /* paper titles, lead paragraph */
+  --brown: #815d31;      /* years, meta, nav */
+  --green: #3f8059;      /* name, headings, numbers */
+  --green-dark: #2f6e47; /* buttons */
+  --rule: #b9e3ca;
+  --mono: "IBM Plex Mono", "Courier New", Courier, monospace;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+a { color: #121212; text-underline-offset: 3px; }
+a:hover { color: var(--green-dark); }
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 32px 112px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 32px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #a7d8bb;
+  font-family: var(--mono);
+}
+
+.site-name {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.site-nav a { color: var(--brown); text-decoration: none; }
+.site-nav a:hover { color: var(--green-dark); }
+
+/* ---------- About ---------- */
+
+.about {
+  max-width: 640px;
+  margin: 64px 0;
+}
+
+.about p { margin: 0 0 14px; }
+
+.about .lead {
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--ink-strong);
+}
+
+.about .email {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--brown);
+}
+
+/* ---------- Paper lists ---------- */
+
+h2 {
+  margin: 0 0 16px;
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+section + section { margin-top: 64px; }
+
+ol.papers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paper;
+}
+
+.paper {
+  counter-increment: paper;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.paper .year {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--brown);
+  padding-top: 3px;
+}
+
+.paper p { margin: 0; }
+
+.paper .title {
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+/* Numbers are added automatically, so new papers renumber themselves. */
+.paper .title::before {
+  content: counter(paper) ".";
+  font-family: var(--mono);
+  color: var(--green);
+  margin-right: 10px;
+}
+
+.paper .meta {
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+/* ---------- Buttons ---------- */
+
+.paper .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--green);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--green-dark);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--green-dark);
+  color: #eefbf3;
+}
+
+.btn:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; }
+
+/* Interactive version of a paper: filled button with a small play triangle. */
+.btn-interactive {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: #eefbf3;
+}
+
+.btn-interactive::before {
+  content: "";
+  border-left: 7px solid currentColor;
+  border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent;
+}
+
+.btn-interactive:hover,
+.btn-interactive:focus-visible {
+  background: #1f4f32;
+  border-color: #1f4f32;
+}
+
+/* Placeholder for an interactive version that isn't live yet: dashed and not clickable. */
+.btn-soon {
+  border-style: dashed;
+  color: var(--green);
+  cursor: default;
+}
+
+.btn-soon::before {
+  content: "";
+  border-left: 7px solid currentColor;
+  border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent;
+}
+
+.btn-soon:hover {
+  background: transparent;
+  color: var(--green);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 560px) {
+  .page { padding: 28px 20px 80px; }
+  .about { margin: 44px 0; }
+  .about .lead { font-size: 20px; }
+  .paper { grid-template-columns: 56px minmax(0, 1fr); gap: 14px; }
+  section + section { margin-top: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+  </style>
 </head>
 <body>
 <div class="page" id="top">
@@ -125,27 +366,33 @@
             <p class="meta"><em>Economic Theory</em> · with Daniele Caliari</p>
             <p class="buttons">
               <a class="btn" href="https://link.springer.com/article/10.1007/s00199-026-01763-8">Journal</a>
-              <a class="btn" href="https://link.springer.com/content/pdf/10.1007/s00199-026-01763-8.pdf">PDF</a>
+              <a class="btn" href="s/LRCO.pdf">PDF</a>
             </p>
           </div>
         </li>
 
         <li class="paper">
-          <span class="year">Forthc.</span>
+          <span class="year">2026</span>
           <div>
             <p class="title">The Structure of Leveraged Buyouts and the Free-Rider Problem</p>
             <p class="meta"><em>Review of Financial Studies</em> · with Mike Burkart and Samuel Lee</p>
-            <p class="buttons"><a class="btn" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3538825">SSRN</a>
-              <a class="btn" href="s/LBO-free-rider.pdf">PDF</a></p>
+            <p class="buttons">
+              <a class="btn" href="https://doi.org/10.1093/rfs/hhaf111">Journal</a>
+              <a class="btn" href="s/LBO-free-rider.pdf">PDF</a>
+              <a class="btn" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3538825">SSRN</a>
+            </p>
           </div>
         </li>
 
         <li class="paper">
-          <span class="year">Forthc.</span>
+          <span class="year">2025</span>
           <div>
             <p class="title">The stochastic 2-binary choice problem</p>
             <p class="meta"><em>Journal of Mathematical Psychology</em> · with Paola Manzini and Marco Mariotti</p>
-            <p class="buttons"><a class="btn" href="s/2binaryRUM.pdf">PDF</a></p>
+            <p class="buttons">
+              <a class="btn" href="https://www.sciencedirect.com/science/article/pii/S0022249625000409">Journal</a>
+              <a class="btn" href="s/2binaryRUM.pdf">PDF</a>
+            </p>
           </div>
         </li>
 
